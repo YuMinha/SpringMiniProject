@@ -1,5 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
+<%@ page import="com.mycom.myapp.customers.dto.CustomerDto" %>
+<%
+	CustomerDto customerDto = (CustomerDto) session.getAttribute("customerDto");
+%>
 	<nav class="navbar navbar-expand-lg bg-light">
 	  <div class="container">
 	    <a class="navbar-brand fw-bold" href="/pages/main">📚 마당 도서 관리</a>

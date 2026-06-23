@@ -23,7 +23,6 @@ public class WebMvcConfig implements WebMvcConfigurer{
 				.addPathPatterns("/**") // 전체 url
 				.excludePathPatterns(
 						"/",
-						"/index.html",
 						"/assets/**",
 						"/pages/register", 
 						"/customers/register",

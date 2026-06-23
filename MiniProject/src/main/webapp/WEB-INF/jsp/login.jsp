@@ -8,7 +8,8 @@
 <title>로그인</title>
 </head>
 <body>
-	<div class="container">
+	<%@ include file="navbar.jsp" %>
+	<div class="container mt-4">
 		<div class="mt-5 mb-3 d-flex justify-content-center">
 			<h1>마당 도서 관리 시스템</h1>
 		</div>
