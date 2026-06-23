@@ -1,54 +1,90 @@
 package com.mycom.myapp.books.service;
 
 import java.util.List;
-import java.util.Map;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.mycom.myapp.books.dao.BookDao;
 import com.mycom.myapp.books.dto.BookDto;
+import com.mycom.myapp.books.dto.BookParamDto;
+import com.mycom.myapp.books.dto.BookResultDto;
 
-// 단순 CRUD 로서 Service Layer 의 별도 Business Logic 이 없다.
 @Service
-public class BookServiceImpl implements BookService{
-	
-	@Autowired
-	BookDao bookDao;
-	
-	@Override
-	public List<BookDto> listBook() {
-		return bookDao.listBook();
+public class BookServiceImpl implements BookService {
+
+	private final BookDao bookDao;
+	public BookServiceImpl(BookDao bookDao) {
+		this.bookDao = bookDao;
 	}
 
 	@Override
-	public BookDto detailBook(int bookId) {
-		return bookDao.detailBook(bookId);
+	public BookResultDto listBook(BookParamDto paramDto) {
+		BookResultDto bookResultDto = new BookResultDto();
+		try {
+			List<BookDto> list = bookDao.listBook(paramDto);
+			int count = bookDao.listBookTotalCount(paramDto);
+
+			bookResultDto.setList(list);
+			bookResultDto.setCount(count);
+			bookResultDto.setResult("success");
+		} catch (Exception e) {
+			e.printStackTrace();
+			bookResultDto.setResult("fail");
+		}
+		return bookResultDto;
 	}
 
 	@Override
-	public int insertBook(BookDto bookDto) {
-		return bookDao.insertBook(bookDto);
+	public BookResultDto detailBook(int bookId) {
+		BookResultDto bookResultDto = new BookResultDto();
+		try {
+			BookDto bookDto = bookDao.detailBook(bookId);
+			bookResultDto.setDto(bookDto);
+			bookResultDto.setResult("success");
+		} catch (Exception e) {
+			e.printStackTrace();
+			bookResultDto.setResult("fail");
+		}
+		return bookResultDto;
 	}
 
 	@Override
-	public int updateBook(BookDto bookDto) {
-		return bookDao.updateBook(bookDto);
+	public BookResultDto insertBook(BookDto bookDto) {
+		BookResultDto bookResultDto = new BookResultDto();
+		try {
+			int ret = bookDao.insertBook(bookDto);
+			if (ret == 1) bookResultDto.setResult("success");
+			else bookResultDto.setResult("fail");
+		} catch (Exception e) {
+			e.printStackTrace();
+			bookResultDto.setResult("fail");
+		}
+		return bookResultDto;
 	}
 
 	@Override
-	public int deleteBook(int bookId) {
-		return bookDao.deleteBook(bookId);
+	public BookResultDto updateBook(BookDto bookDto) {
+		BookResultDto bookResultDto = new BookResultDto();
+		try {
+			int ret = bookDao.updateBook(bookDto);
+			if (ret == 1) bookResultDto.setResult("success");
+			else bookResultDto.setResult("fail");
+		} catch (Exception e) {
+			e.printStackTrace();
+			bookResultDto.setResult("fail");
+		}
+		return bookResultDto;
 	}
 
 	@Override
-	public List<BookDto> listBookLike(String searchWord) {
-		return bookDao.listBookLike(searchWord);
+	public BookResultDto deleteBook(int bookId) {
+		BookResultDto bookResultDto = new BookResultDto();
+		try {
+			int ret = bookDao.deleteBook(bookId);
+			if (ret == 1) bookResultDto.setResult("success");
+			else bookResultDto.setResult("fail");
+		} catch (Exception e) {
+			e.printStackTrace();
+			bookResultDto.setResult("fail");
+		}
+		return bookResultDto;
 	}
-
-	@Override
-	public List<BookDto> listBookWhereIf(Map<String, String> map) {
-		return bookDao.listBookWhereIf(map);
-	}
-
 }

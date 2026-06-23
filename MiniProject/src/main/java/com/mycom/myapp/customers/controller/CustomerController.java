@@ -1,69 +1,49 @@
 package com.mycom.myapp.customers.controller;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
-
+import org.springframework.web.bind.annotation.RestController;
 import com.mycom.myapp.customers.dto.CustomerDto;
+import com.mycom.myapp.customers.dto.CustomerParamDto;
 import com.mycom.myapp.customers.dto.CustomerResultDto;
 import com.mycom.myapp.customers.service.CustomerService;
 
-@Controller
-@ResponseBody
+@RestController
 @RequestMapping("/customers")
 public class CustomerController {
-	
+
 	private final CustomerService customerService;
-	
 	public CustomerController(CustomerService customerService) {
 		this.customerService = customerService;
 	}
-	
+
 	@GetMapping("/list")
-	public List<CustomerDto> listCustomer() {
-		List<CustomerDto> customerList = customerService.listCustomer();
-		return customerList;
+	public CustomerResultDto listCustomer(CustomerParamDto paramDto) {
+		if (paramDto.getLimit() == null) paramDto.setLimit(10);
+		if (paramDto.getOffset() == null) paramDto.setOffset(0);
+		
+		return customerService.listCustomer(paramDto);
 	}
-	
-	@GetMapping("/search")
-	public List<CustomerDto> listCustomerLike(@RequestParam("searchWord") String searchWord) {
-		List<CustomerDto> customerList = customerService.listCustomerLike(searchWord);
-		return customerList;
-	}
-	
+
 	@GetMapping("/detail/{custId}")
-	public CustomerDto detailCustomer(@PathVariable Integer custId) {
-		CustomerDto customerDto = customerService.detailCustomer(custId); // 만약 서비스에 없다면 추가 구현 필요
-		return customerDto;
+	public CustomerResultDto detailCustomer(@PathVariable int custId) {
+		return customerService.detailCustomer(custId);
 	}
-	
-	@PostMapping("/register")
-	public CustomerResultDto registerCustomer(CustomerDto customerDto) {
-		return customerService.registerCustomer(customerDto);
+
+	@PostMapping("/insert")
+	public CustomerResultDto insertCustomer(CustomerDto customerDto) {
+		return customerService.insertCustomer(customerDto);
 	}
-	
+
 	@PostMapping("/update")
 	public CustomerResultDto updateCustomer(CustomerDto customerDto) {
 		return customerService.updateCustomer(customerDto);
 	}
-	
+
 	@GetMapping("/delete/{custId}")
-	public Map<String, String> deleteCustomer(@PathVariable Integer custId) {
-		int ret = customerService.deleteCustomer(custId); // 만약 서비스에 없다면 추가 구현 필요
-		Map<String, String> map = new HashMap<>();
-		if(ret == 1) {
-			map.put("result", "success");
-		} else {
-			map.put("result", "fail");
-		}
-		return map;
+	public CustomerResultDto deleteCustomer(@PathVariable int custId) {
+		return customerService.deleteCustomer(custId);
 	}
 }

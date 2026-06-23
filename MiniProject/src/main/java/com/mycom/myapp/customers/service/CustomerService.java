@@ -1,15 +1,13 @@
 package com.mycom.myapp.customers.service;
 
-import java.util.List;
-
 import com.mycom.myapp.customers.dto.CustomerDto;
+import com.mycom.myapp.customers.dto.CustomerParamDto;
 import com.mycom.myapp.customers.dto.CustomerResultDto;
 
 public interface CustomerService {
-	List<CustomerDto> listCustomer();
-	List<CustomerDto> listCustomerLike(String searchWord);
-	CustomerDto detailCustomer(int custid);
-	CustomerResultDto registerCustomer(CustomerDto customerDto);
+	CustomerResultDto listCustomer(CustomerParamDto paramDto);
+	CustomerResultDto detailCustomer(int custId);
+	CustomerResultDto insertCustomer(CustomerDto customerDto);
 	CustomerResultDto updateCustomer(CustomerDto customerDto);
-	int deleteCustomer(int custid);
+	CustomerResultDto deleteCustomer(int custId);
 }

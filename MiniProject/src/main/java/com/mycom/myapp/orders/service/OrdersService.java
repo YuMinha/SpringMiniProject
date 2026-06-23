@@ -1,14 +1,14 @@
 package com.mycom.myapp.orders.service;
 
-import java.util.List;
-
 import com.mycom.myapp.orders.dto.OrdersDto;
+import com.mycom.myapp.orders.dto.OrdersParamDto;
+import com.mycom.myapp.orders.dto.OrdersResultDto;
 
 public interface OrdersService {
-	List<OrdersDto> listOrders();
-	OrdersDto detailOrders(int orderid);
-	int insertOrders(OrdersDto ordersDto);
-	int updateOrders(OrdersDto ordersDto);
-	int deleteOrders(int orderid);
-	int getNextOrderid();
+	OrdersResultDto listOrders(OrdersParamDto paramDto);
+	OrdersResultDto detailOrders(int orderId);
+	OrdersResultDto nextOrderid();
+	OrdersResultDto insertOrders(OrdersDto ordersDto);
+	OrdersResultDto updateOrders(OrdersDto ordersDto);
+	OrdersResultDto deleteOrders(int orderId);
 }

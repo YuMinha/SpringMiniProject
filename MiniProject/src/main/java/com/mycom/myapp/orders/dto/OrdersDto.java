@@ -1,92 +1,58 @@
 package com.mycom.myapp.orders.dto;
 
-// DTO : Data Transfer Object  <= Model 의 기본 객체 ( 특정 엔티티와 매핑 )
-// customer 테이블 매핑
+import java.time.LocalDate;
+
 public class OrdersDto {
-	private int orderid;
-	private int custid;
-	private int bookid;
-	private int saleprice;
-	private String orderdate;
+	private int orderId;
+	private int custId;
 	private String custName;
+	private int bookId;
 	private String bookName;
+	private int salePrice;
+	private LocalDate orderDate;
 
-	public OrdersDto() {
+	public OrdersDto() {}
+
+	public int getOrderId() {
+		return orderId;
 	}
-
-	public OrdersDto(int orderid, int custid, int bookid, int saleprice, String orderdate, String custName,
-			String bookName) {
-		super();
-		this.orderid = orderid;
-		this.custid = custid;
-		this.bookid = bookid;
-		this.saleprice = saleprice;
-		this.orderdate = orderdate;
-		this.custName = custName;
-		this.bookName = bookName;
+	public void setOrderId(int orderId) {
+		this.orderId = orderId;
 	}
-
-	public int getOrderid() {
-		return orderid;
+	public int getCustId() {
+		return custId;
 	}
-
-	public void setOrderid(int orderid) {
-		this.orderid = orderid;
+	public void setCustId(int custId) {
+		this.custId = custId;
 	}
-
-	public int getCustid() {
-		return custid;
-	}
-
-	public void setCustid(int custid) {
-		this.custid = custid;
-	}
-
-	public int getBookid() {
-		return bookid;
-	}
-
-	public void setBookid(int bookid) {
-		this.bookid = bookid;
-	}
-
-	public int getSaleprice() {
-		return saleprice;
-	}
-
-	public void setSaleprice(int saleprice) {
-		this.saleprice = saleprice;
-	}
-
-	public String getOrderdate() {
-		return orderdate;
-	}
-
-	public void setOrderdate(String orderdate) {
-		this.orderdate = orderdate;
-	}
-
 	public String getCustName() {
 		return custName;
 	}
-
 	public void setCustName(String custName) {
 		this.custName = custName;
 	}
-
+	public int getBookId() {
+		return bookId;
+	}
+	public void setBookId(int bookId) {
+		this.bookId = bookId;
+	}
 	public String getBookName() {
 		return bookName;
 	}
-
 	public void setBookName(String bookName) {
 		this.bookName = bookName;
 	}
-
-	@Override
-	public String toString() {
-		return "OrdersDto [orderid=" + orderid + ", custid=" + custid + ", bookid=" + bookid + ", saleprice="
-				+ saleprice + ", orderdate=" + orderdate + ", custName=" + custName + ", bookName=" + bookName + "]";
+	public int getSalePrice() {
+		return salePrice;
 	}
-
-
+	public void setSalePrice(int salePrice) {
+		this.salePrice = salePrice;
+	}
+	public LocalDate getOrderDate() {
+		return orderDate;
+	}
+	public void setOrderDate(LocalDate orderDate) {
+		this.orderDate = orderDate;
+	}
 }
