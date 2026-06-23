@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mycom.myapp.orders.dao.OrdersDao">
+
+	<resultMap id="ordersMap" type="com.mycom.myapp.orders.dto.OrdersDto">
+		<id property="orderid" column="order_id"/>
+		<result property="custid" column="cust_id"/>
+		<result property="bookid" column="book_id"/>
+		<result property="saleprice" column="saleprice"/>
+		<result property="orderdate" column="orderdate"/>
+		<result property="custName" column="cust_name"/>
+		<result property="bookName" column="book_name"/>
+	</resultMap>
+
+	<select id="getNextOrderid" resultType="int">
+		select ifnull(max(order_id), 0) + 1
+		  from orders
+	</select>
+
+	<select id="listOrders" resultMap="ordersMap">
+		select o.order_id,
+		       o.cust_id,
+		       o.book_id,
+		       o.saleprice,
+		       o.orderdate,
+		       c.name as cust_name,
+		       b.book_name as book_name
+		  from orders o
+		  left join customers c on o.cust_id = c.cust_id
+		  left join books b on o.book_id = b.book_id
+		 order by o.order_id
+	</select>
+
+	<select id="detailOrders" parameterType="int" resultMap="ordersMap">
+		select o.order_id,
+		       o.cust_id,
+		       o.book_id,
+		       o.saleprice,
+		       o.orderdate,
+		       c.name as cust_name,
+		       b.book_name as book_name
+		  from orders o
+		  left join customers c on o.cust_id = c.cust_id
+		  left join books b on o.book_id = b.book_id
+		 where o.order_id = #{orderid}
+	</select>
+
+	<insert id="insertOrders" parameterType="com.mycom.myapp.orders.dto.OrdersDto">
+		insert into orders (order_id, cust_id, book_id, saleprice, orderdate)
+		values (
+			#{orderid},
+			#{custid},
+			#{bookid},
+			(select price from books where book_id = #{bookid}),
+			#{orderdate}
+		)
+	</insert>
+
+	<update id="updateOrders" parameterType="com.mycom.myapp.orders.dto.OrdersDto">
+		update orders
+		   set cust_id = #{custid},
+		       book_id = #{bookid},
+		       saleprice = #{saleprice},
+		       orderdate = #{orderdate}
+		 where order_id = #{orderid}
+	</update>
+
+	<delete id="deleteOrders" parameterType="int">
+		delete from orders
+		 where order_id = #{orderid}
+	</delete>
+
+</mapper>

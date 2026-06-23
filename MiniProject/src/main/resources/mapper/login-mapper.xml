@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mycom.myapp.auth.dao.LoginDao">
+
+	<select id="login" parameterType="string" resultType="com.mycom.myapp.customers.dto.CustomerDto">
+		select cust_id as custId, 
+		       name, 
+		       email, 
+		       password, 
+		       address, 
+		       phone
+		  from customers
+		 where email = #{userEmail} 
+	</select>
+
+</mapper>

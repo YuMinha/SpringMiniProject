@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mycom.myapp.books.dao.BookDao">
+	
+	<resultMap id="bookMap" type="com.mycom.myapp.books.dto.BookDto">
+		<id property="bookId" column="book_id"/>
+		<result property="bookName" column="book_name"/>
+		<result property="publisher" column="publisher"/>
+		<result property="price" column="price"/>
+	</resultMap>
+	
+	
+	<select id="listBook" resultMap="bookMap">
+		select book_id, book_name, publisher, price
+		  from books
+	</select>
+	
+	
+	<select id="listBookLike" parameterType="string" resultMap="bookMap">
+		select book_id, book_name, publisher, price
+		  from books
+		 where book_name like concat('%', #{searchWord}, '%')
+	</select>
+	
+	
+	<select id="listBookWhereIf" parameterType="map" resultMap="bookMap">
+		select book_id, book_name, publisher, price 
+		  from books
+		<where>
+			<if test="bookName != null and bookName != ''">
+				and book_name = #{bookName}
+			</if>
+			<if test="publisher != null and publisher != ''">
+				and publisher = #{publisher}
+			</if>
+		</where>
+	</select>		
+
+
+	<insert id="insertBook" parameterType="com.mycom.myapp.books.dto.BookDto">
+		insert into books (book_id, book_name, publisher, price)
+		values (#{bookId}, #{bookName}, #{publisher}, #{price})
+	</insert>
+
+
+	<update id="updateBook" parameterType="com.mycom.myapp.books.dto.BookDto">
+		update books
+		   set book_name = #{bookName},
+		       publisher = #{publisher},
+		       price = #{price}
+		 where book_id = #{bookId}
+	</update>
+
+</mapper>

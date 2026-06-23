@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mycom.myapp.customers.dao.CustomerDao">
+
+    <resultMap id="customerMap"
+        type="com.mycom.myapp.customers.dto.CustomerDto">
+
+        <id property="custId" column="cust_id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="address" column="address"/>
+        <result property="phone" column="phone"/>
+
+    </resultMap>
+
+    <select id="listCustomer" resultMap="customerMap">
+        select *
+        from customers
+    </select>
+    
+	<select id="listCustomerLike" parameterType="string" resultMap="customerMap">
+        select cust_id, name, email, password, address, phone
+          from customers
+         where name like concat('%', #{searchWord}, '%')
+    </select>
+	
+    <insert id="registerCustomer" parameterType="com.mycom.myapp.customers.dto.CustomerDto">
+        insert into customers
+        	(name,email,password,address,phone)
+        values
+        	(#{name},#{email},#{password},#{address},#{phone})
+
+    </insert>
+
+    <update id="updateCustomer"
+        parameterType="com.mycom.myapp.customers.dto.CustomerDto">
+
+        update customers
+
+        set name=#{name},
+            email=#{email},
+            password=#{password},
+            address=#{address},
+            phone=#{phone}
+
+        where cust_id=#{custId}
+
+    </update>
+
+</mapper>
