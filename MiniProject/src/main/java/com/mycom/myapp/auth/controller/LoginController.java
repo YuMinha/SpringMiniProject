@@ -31,11 +31,11 @@ public class LoginController {
 		Optional<CustomerDto> optional = loginService.login(dto);
 		
 		optional.ifPresentOrElse(
-			customerDto -> {
-				session.setAttribute("userDto", customerDto);
-				session.setAttribute("userEmail", customerDto.getEmail());
-				map.put("result", "success");				
-			}, 
+				customerDto -> {
+					session.setAttribute("customerDto", customerDto);
+					map.put("result", "success");
+					System.out.println("-> [성공] 세션에 DTO 저장 완료!");
+				},
 			() -> {
 				map.put("result", "fail");
 			}

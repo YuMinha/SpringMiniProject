@@ -1,13 +1,14 @@
 package com.mycom.myapp.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import com.mycom.myapp.common.LoginInterceptor;
 
 
-//@Configuration
+@Configuration
 public class WebMvcConfig implements WebMvcConfigurer{
 
 	@Autowired
@@ -25,8 +26,10 @@ public class WebMvcConfig implements WebMvcConfigurer{
 						"/index.html",
 						"/assets/**",
 						"/pages/register", 
+						"/customers/register",
 						"/pages/login",
-						"/auth/login"
+						"/auth/login",
+						"/pages/main"
 				);
 		// board, logout 은 로그인되어야 접근 가능
 	}
